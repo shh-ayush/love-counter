@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Love Days with Maanvi ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            max-width: 380px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .days {
+            font-size: 2.6rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .anniversary {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px;
+            border-radius: 12px;
+        }
+
+        .heart {
+            font-size: 2.4rem;
+            animation: beat 1.5s infinite;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .photo-container {
+            margin: 20px 0;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid rgba(255,255,255,0.5);
+        }
+
+        .quote {
+            font-size: 1.05rem;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        footer {
+            margin-top: 18px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>❤️ Loving Maanvi Sharma ❤️</h1>
+    <h2>Every day. Forever.</h2>
+
+    <div class="days" id="dayCount">0 Days</div>
+
+    <div class="anniversary" id="anniversaryCountdown">
+        Next Anniversary in 0 days
+    </div>
+
+    <div class="heart">💖</div>
+
+    <div class="photo-container">
+        <img id="photo" src="photos/photo1.jpg" alt="Us together">
+    </div>
+
+    <div class="quote" id="dailyQuote">
+        You are my today and all of my tomorrows.
+    </div>
+
+    <footer>
+        With all my love 💕
+    </footer>
+</div>
+
+<script>
+    // 💘 SET YOUR LOVE START DATE (YYYY-MM-DD)
+    const startDate = new Date("2023-07-13");
+
+    // 💬 Daily love quotes
+    const quotes = [
+        "You are my today and all of my tomorrows.",
+        "I still fall for you every single day.",
+        "Loving you is the best decision I ever made.",
+        "Every love story is beautiful, but ours is my favorite.",
+        "You make my heart smile.",
+        "With you, every moment feels like home.",
+        "I choose you. And I’ll choose you again and again.",
+        "You are my favorite notification.",
+        "Forever doesn’t feel long enough with you."
+    ];
+
+    // 🖼️ Photos
+    const photos = [
+        "photos/photo1.jpg",
+        "photos/photo2.jpg",
+        "photos/photo3.jpg"
+    ];
+
+    function updateDays() {
+        const today = new Date();
+        today.setHours(0,0,0,0);
+        startDate.setHours(0,0,0,0);
+
+        const diffTime = today - startDate;
+        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+        document.getElementById("dayCount").innerText =
+            "Loving you since " + diffDays + " days";
+    }
+
+    function updateAnniversaryCountdown() {
+        const today = new Date();
+        today.setHours(0,0,0,0);
+
+        let nextAnniversary = new Date(startDate);
+        nextAnniversary.setFullYear(today.getFullYear());
+
+        if (nextAnniversary < today) {
+            nextAnniversary.setFullYear(today.getFullYear() + 1);
+        }
+
+        const diffTime = nextAnniversary - today;
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        document.getElementById("anniversaryCountdown").innerText =
+            "Next Anniversary in " + diffDays + " days 💍";
+    }
+
+    function updateDailyQuote() {
+        const today = new Date();
+        const index = today.getDate() % quotes.length;
+        document.getElementById("dailyQuote").innerText = quotes[index];
+    }
+
+    function rotatePhotos() {
+        const today = new Date();
+        const index = today.getDate() % photos.length;
+        document.getElementById("photo").src = photos[index];
+    }
+
+    updateDays();
+    updateAnniversaryCountdown();
+    updateDailyQuote();
+    rotatePhotos();
+</script>
+
+</body>
+</html>
